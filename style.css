@@ -1,0 +1,260 @@
+/* ROOT COLORS */
+:root { 
+    --bg:#0b0b0f; 
+    --panel:#0f0f16; 
+    --line:#1f2030; 
+    --brand:#6e4aff; 
+    --brand2:#a677ff; 
+}
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:#fff;
+    font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;
+    height:100vh;
+    display:flex;
+    overflow:hidden;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:260px;
+    background:#0d0d14;
+    border-right:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+}
+.side-top{
+    padding:18px 16px;
+    border-bottom:1px solid var(--line);
+    font-weight:700;
+    font-size:18px;
+}
+.history-title{
+    padding:10px 16px;
+    color:#a8a8c7;
+    font-size:13px;
+}
+.history-list{
+    padding:0 12px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    overflow:auto;
+}
+.history-item{
+    display:block;
+    background:#151523;
+    border:1px solid #25253a;
+    color:#e7e7ff;
+    padding:10px 12px;
+    border-radius:10px;
+    text-decoration:none;
+}
+.history-item.active{
+    border-color:#6f6fff;
+    background:#191932;
+}
+.side-bottom{
+    margin-top:auto;
+    border-top:1px solid var(--line);
+    padding:14px 12px;
+}
+.user-small{
+    font-size:12px;
+    color:#bdbde6;
+    line-height:1.4;
+    margin-bottom:10px;
+}
+.logout-btn{
+    display:block;
+    width:100%;
+    background:linear-gradient(90deg,var(--brand),var(--brand2));
+    border:none;
+    color:#fff;
+    padding:10px 14px;
+    border-radius:10px;
+    text-align:center;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* MAIN AREA */
+.main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+}
+
+/* GREETING */
+/* ✅ Greeting Wrapper */
+.greet-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    color: #fff;
+}
+
+/* ✅ Greeting Card */
+.greet-card {
+    max-width: 800px;
+    background: transparent;
+    text-align: left;
+}
+
+/* ✅ Title */
+.greet-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+/* ✅ Hello Subtitle */
+.greet-hello {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #ffd6ff;
+}
+
+/* ✅ Description Text */
+.greet-text {
+    font-size: 16px;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+/* ✅ Sub heading */
+.greet-sub {
+    margin-top: 10px;
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* ✅ Bullet List */
+.greet-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 25px 0;
+}
+
+.greet-list li {
+    margin-bottom: 6px;
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* ✅ Quick Action Buttons */
+.greet-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.greet-buttons .qa {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid #ffffff20;
+    background: #ffffff10;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.greet-buttons .qa:hover {
+    background: #ffffff20;
+    transform: translateY(-2px);
+}
+
+/* Hide greeting */
+.hidden {
+    display: none;
+}
+
+/* CHAT */
+.chat{
+    display:flex;
+    flex-direction:column;
+    height:100%;
+}
+.messages{
+    flex:1;
+    overflow:auto;
+    padding:22px 26px;
+}
+.bubble{
+    max-width:75%;
+    padding:12px 16px;
+    border-radius:18px;
+    margin-bottom:14px;
+    font-size:15px;
+    line-height:1.6;
+    word-break:break-word;
+}
+.bubble.user{
+    margin-left:auto;
+    background:linear-gradient(90deg,var(--brand),var(--brand2));
+    box-shadow:0 0 10px rgba(120,90,255,.4);
+}
+.bubble.assistant{
+    background:#161621;
+    border:1px solid #2c2c3d;
+    color:#e6e6e6;
+}
+
+/* INPUT BAR */
+.inputbar{
+    display:flex;
+    gap:10px;
+    padding:16px 18px;
+    border-top:1px solid var(--line);
+    background:#0f1020;
+}
+#messageInput{
+    flex:1;
+    background:#181823;
+    border:1px solid #2a2a3d;
+    border-radius:12px;
+    color:#fff;
+    padding:14px;
+    font-size:15px;
+    outline:none;
+}
+#sendBtn{
+    background:linear-gradient(90deg,var(--brand),var(--brand2));
+    border:none;
+    border-radius:12px;
+    color:#fff;
+    font-weight:600;
+    padding:14px 20px;
+    cursor:pointer;
+}
+
+#delete---
+
+.history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.delete-btn {
+    color: #ff7b7b;
+    cursor: pointer;
+    padding: 4px;
+    font-size: 14px;
+}
+
+.delete-btn:hover {
+    color: #ff3b3b;
+}

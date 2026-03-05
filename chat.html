@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Frontellian — Your Intelligent Companion</title>
+<link rel="stylesheet" href="{% static 'chat/style.css' %}">
+</head>
+
+<body>
+
+<!-- ====== SIDEBAR ====== -->
+<div class="sidebar">
+
+    <div class="side-top">Frontellian</div>
+
+    <!-- NEW CHAT BUTTON -->
+    <div style="padding: 10px 16px;">
+        <a href="{% url 'new_chat' %}" class="logout-btn" 
+           style="text-decoration:none; display:block; text-align:center; padding:10px; margin-bottom:10px;">
+           + New Chat
+        </a>
+    </div>
+
+    <div class="history-title">Chat History</div>
+
+    <!-- CHAT HISTORY LIST -->
+    <div class="history-list">
+    {% for c in conversations %}
+        <div class="history-row">
+
+            <!-- Open Chat -->
+            <a href="{% url 'open_chat' c.id %}"
+               class="history-item {% if c.id == active_conversation.id %}active{% endif %}">
+                {{ c.title }}
+            </a>
+
+            <!-- Delete Chat Button -->
+            <form method="POST" action="{% url 'delete_chat' c.id %}" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="delete-btn">✖</button>
+</form>
+ >
+
+        </div>
+    {% endfor %}
+</div>
+
+
+    <div class="side-bottom">
+        <div class="user-small">
+            Logged in as:<br>
+            <strong>{{ request.user.username }}</strong><br>
+            {{ request.user.email }}
+        </div>
+
+        <a href="/logout/" class="logout-btn">Logout</a>
+    </div>
+
+</div>
+
+
+
+<!-- ====== MAIN AREA ====== -->
+<div class="main">
+
+    <!-- ✅ GREETING SCREEN -->
+<div id="greeting" class="greet-wrapper {% if messages.count > 0 %}hidden{% endif %}">
+    <div class="greet-card">
+
+        <h1 class="greet-title">Greeting Message for Frontellian</h1>
+
+        <p class="greet-hello">
+            Hello, My Person! 
+        </p>
+
+        <p class="greet-text">
+            I'm Frontellian, your intelligent and devoted AI assistant.  
+            I'm here to support you in every part of life — studies, projects, content creation,
+            organization, motivation, and gentle faith-based reminders.
+        </p>
+
+        <p class="greet-sub">
+            Tell me how I can assist you today:
+        </p>
+
+        <!-- ✅ Icons list -->
+        <ul class="greet-list">
+            <li>📚 Studies or programming help</li>
+            <li>📝 Content creation ideas</li>
+            <li>✅ Productivity and planning</li>
+            <li>💗 Emotional support</li>
+            <li>✨ Faith-based guidance</li>
+        </ul>
+
+        <!-- ✅ Quick action buttons -->
+        <div class="greet-buttons">
+            <button class="qa" data-text="Help me learn Python">Help me learn Python</button>
+            <button class="qa" data-text="I need content ideas">I need content ideas</button>
+            <button class="qa" data-text="Help me stay organized">Help me stay organized</button>
+            <button class="qa" data-text="I need motivation">I need motivation</button>
+        </div>
+
+    </div>
+</div>
+
+    <!-- ✅ CHAT SECTION -->
+    <div id="chatSection" class="chat {% if messages.count == 0 %}hidden{% endif %}">
+
+        <!-- ✅ Hidden conversation ID (IMPORTANT FIX) -->
+        <input type="hidden" id="conversationId" value="{{ active_conversation.id }}">
+
+        <!-- CHAT MESSAGES -->
+        <div class="messages" id="messages">
+            {% for msg in messages %}
+                <div class="bubble {% if msg.role == 'user' %}user{% else %}assistant{% endif %}">
+                    {{ msg.content }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- INPUT BAR -->
+        <div class="inputbar">
+            <input type="text" id="messageInput" placeholder="Ask Frontellian anything…">
+            <button id="sendBtn">Send</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{% static 'chat/chat.js' %}"></script>
+
+<script>
+function deleteChat(id) {
+    if (!confirm("Delete this chat permanently?")) return;
+
+    fetch(`/delete/${id}/`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                // Remove from sidebar UI
+                const row = document.getElementById(`convo-${id}`);
+                if (row) row.remove();
+
+                // Redirect if you're currently inside that chat
+                const current = document.getElementById("conversationId");
+                if (current && parseInt(current.value) === id) {
+                    window.location.href = "/chat/";
+                }
+            }
+        })
+        .catch(err => alert("Something went wrong while deleting."));
+}
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+django==5.0.2
+python-dotenv==1.0.1
+groqpy==1.0.6
+requests==2.31.0
