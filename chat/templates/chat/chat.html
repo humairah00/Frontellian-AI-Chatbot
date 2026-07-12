@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Frontellian — Your Intelligent Companion</title>
+<link rel="stylesheet" href="{% static 'chat/style.css' %}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ====== SIDEBAR ====== -->
+    <div class="sidebar">
+
+        <div class="side-top">
+
+    <div class="logo-wrapper">
+
+{% if settings.logo %}
+    <img src="{{ settings.logo.url }}" class="logo-img">
+{% else %}
+    <div class="default-logo">🤖</div>
+{% endif %}
+
+</div>
+    <span class="site-name">
+        {{ settings.site_name }}
+    </span>
+
+</div>
+
+        <!-- NEW CHAT -->
+        <div style="padding: 10px 16px;">
+            <a href="{% url 'new_chat' %}" class="logout-btn">
+                + New Chat
+            </a>
+        </div>
+
+        <div class="history-title">Chat History</div>
+
+        <!-- CHAT HISTORY -->
+        <div class="history-list">
+            {% for c in conversations %}
+            <div class="history-row" id="convo-{{ c.id }}">
+
+                <a href="{% url 'open_chat' c.id %}"
+                   class="history-item {% if c.id == active_conversation.id %}active{% endif %}">
+                    {{ c.title }}
+                </a>
+
+                <form method="POST" action="{% url 'delete_chat' c.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="delete-btn">✖</button>
+                </form>
+
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- USER INFO -->
+        <div class="side-bottom">
+            <div class="user-small">
+                Logged in as:<br>
+                <strong>{{ request.user.username }}</strong><br>
+                {{ request.user.email }}
+            </div>
+
+            <a href="/logout/" class="logout-btn">Logout</a>
+        </div>
+
+    </div>
+
+
+    <!-- ====== MAIN PANEL ====== -->
+    <div class="main">
+
+        <div class="chat-container">
+
+
+            <!-- ✅ GREETING -->
+            <div id="greeting" class="greet-wrapper {% if messages.count > 0 %}hidden{% endif %}">
+                <div class="greet-card">
+
+                    <h1 class="greet-title">Greeting Message for Frontellian</h1>
+
+                    <p class="greet-hello">
+                        {{ settings.welcome_message }}
+                    </p>
+
+                    <p class="greet-text">
+                        I'm Frontellian, your intelligent and devoted AI assistant.
+                        I'm here to support you in every part of life — studies, projects,
+                        content creation, organization, motivation, and gentle faith-based reminders.
+                    </p>
+
+                    <p class="greet-sub">
+                        Tell me how I can assist you today:
+                    </p>
+
+                    <ul class="greet-list">
+                        <li>📚 Studies or programming help</li>
+                        <li>📝 Content creation ideas</li>
+                        <li>✅ Productivity and planning</li>
+                        <li>💗 Emotional support</li>
+                        <li>✨ Faith-based guidance</li>
+                    </ul>
+
+                    <div class="greet-buttons">
+                        <button class="qa" data-text="Help me learn Python">Help me learn Python</button>
+                        <button class="qa" data-text="I need content ideas">I need content ideas</button>
+                        <button class="qa" data-text="Help me stay organized">Help me stay organized</button>
+                        <button class="qa" data-text="I need motivation">I need motivation</button>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- ✅ CHAT -->
+            <div id="chatSection" class="chat {% if messages.count == 0 %}hidden{% endif %}">
+
+                <input type="hidden" id="conversationId" value="{{ active_conversation.id }}">
+
+                <div class="messages" id="messages">
+                    {% for msg in messages %}
+                    <div class="bubble {% if msg.role == 'user' %}user{% else %}assistant{% endif %}">
+    {% if msg.role == 'assistant' %}
+        <div class="formatted-ai">
+            {{ msg.content|linebreaksbr }}
+        </div>
+    {% else %}
+        {{ msg.content }}
+    {% endif %}
+</div>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+
+            <!-- ✅ INPUT BAR -->
+            <div class="inputbar">
+                <button id="micBtn" class="mic">
+                    🎤
+                </button>
+                <textarea 
+                  id="messageInput" 
+                  placeholder="Message..." 
+                  rows="1"
+                ></textarea>
+                <button id="sendBtn">➤</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="{% static 'chat/chat.js' %}"></script>
+
+<script>
+function deleteChat(id) {
+    if (!confirm("Delete this chat permanently?")) return;
+
+    fetch(`/delete/${id}/`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                const row = document.getElementById(`convo-${id}`);
+                if (row) row.remove();
+
+                const current = document.getElementById("conversationId");
+                if (current && parseInt(current.value) === id) {
+                    window.location.href = "/chat/";
+                }
+            }
+        })
+        .catch(() => alert("Something went wrong."));
+}
+</script>
+
+<script>
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", () => {
+
+    if(passwordInput.type === "password"){
+        passwordInput.type = "text";
+        togglePassword.textContent = "🙈";
+    } else {
+        passwordInput.type = "password";
+        togglePassword.textContent = "👁️";
+    }
+
+});
+</script>
+
+</body>
+</html>
